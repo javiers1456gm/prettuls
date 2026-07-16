@@ -1,492 +1,551 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prettools - Soluciones Integrales</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <title>Prettools | Soluciones Industriales Integrales</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
-    /* Estilos personalizados para que se vea profesional */
-    .hero {
-      background: linear-gradient(135deg, #0a3d7c 0%, #1a5fb4 100%);
-      color: white;
-      padding: 60px 0;
+    :root {
+      --yellow: #d4a017;
+      --yellow-dark: #b68410;
+      --black: #111111;
+      --dark: #1d1d1d;
+      --gray: #f5f5f5;
+      --text: #333333;
+      --white: #ffffff;
     }
-    .section-title {
-      border-left: 5px solid #0d6efd;
-      padding-left: 20px;
-      margin-bottom: 30px;
-      font-weight: 700;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
     }
-    .section-subtitle {
-      color: #6c757d;
-      font-weight: 300;
-      font-size: 1.1rem;
-      margin-bottom: 25px;
+
+    .navbar {
+      background: rgba(17, 17, 17, 0.90);
+      backdrop-filter: blur(10px);
+      padding: 18px 0;
+      transition: all 0.3s ease;
     }
-    .icon-circle {
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--white) !important;
+    }
+    .navbar-brand span { color: var(--yellow); }
+    .nav-link {
+      color: rgba(255,255,255,.82) !important;
+      font-weight: 600;
+      margin-left: 14px;
+      font-size: .92rem;
+    }
+    .nav-link:hover { color: var(--yellow) !important; }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 800;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      transition: .3s ease;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-outline-yellow {
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      font-weight: 800;
+      padding: 11px 24px;
+      border-radius: 40px;
+      transition: .3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-outline-yellow:hover {
+      background: var(--yellow);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.55), rgba(0,0,0,.18)),
+        url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1600&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      position: relative;
+      padding-top: 90px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(to top, var(--white), transparent);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--yellow);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .9rem;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 55px;
+      height: 4px;
+      background: var(--yellow);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(3.1rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      max-width: 620px;
+      color: rgba(255,255,255,.86);
+      font-weight: 500;
+      margin-bottom: 34px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 24px;
+      color: var(--white);
+    }
+    .hero-card i { font-size: 2.2rem; color: var(--yellow); }
+
+    section { padding: 95px 0; }
+    .section-kicker {
+      color: var(--yellow);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .85rem;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--black);
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 760px;
+      margin: 0 auto 48px;
+      line-height: 1.75;
+    }
+    .yellow-line {
       width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: #e9ecef;
-      font-size: 2.5rem;
-      color: #0d6efd;
-      transition: 0.3s;
+      height: 5px;
+      background: var(--yellow);
+      margin: 18px auto 0;
+      border-radius: 20px;
     }
-    .icon-circle:hover {
-      background: #0d6efd;
-      color: white;
-      transform: scale(1.05);
+
+    .pillar-card {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 38px 30px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.08);
+      height: 100%;
+      transition: .35s ease;
+      border: 1px solid rgba(0,0,0,.04);
+      position: relative;
+      overflow: hidden;
     }
-    .card-hover {
-      transition: 0.3s;
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 7px;
+      background: var(--yellow);
     }
-    .card-hover:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    .pillar-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 70px rgba(0,0,0,.13);
     }
-    .bg-light-gray {
-      background-color: #f8f9fa;
+    .pillar-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 160, 23, .14);
+      color: var(--yellow-dark);
+      font-size: 2.2rem;
+      margin-bottom: 24px;
     }
-    .list-unstyled li {
-      padding: 5px 0;
-      border-bottom: 1px solid #f1f1f1;
+    .pillar-card h3 { font-weight: 900; color: var(--black); margin-bottom: 14px; }
+    .pillar-card p { line-height: 1.7; color: #666; }
+
+    .banner-section {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
     }
-    .list-unstyled li:last-child {
-      border-bottom: none;
+    .banner-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.50), rgba(0,0,0,.18));
     }
-    footer {
-      background: #212529;
-      color: white;
-      padding: 20px 0;
+    .banner-section .container { position: relative; z-index: 2; }
+    .banner-number {
+      color: var(--yellow);
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
     }
-    .product-icon {
-      font-size: 3rem;
-      color: #0d6efd;
+    .banner-section h2 {
+      font-size: clamp(2.6rem, 6vw, 5.3rem);
+      font-weight: 900;
+      line-height: .96;
+      letter-spacing: -2px;
+      max-width: 760px;
+      text-transform: uppercase;
     }
+    .banner-section p {
+      font-size: 1.15rem;
+      max-width: 560px;
+      color: rgba(255,255,255,.82);
+      margin-top: 24px;
+      line-height: 1.8;
+    }
+    .seguridad-banner { background-image: url("https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?q=80&w=1600&auto=format&fit=crop"); }
+    .limpieza-banner { background-image: url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop"); }
+    .empaque-banner { background-image: url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop"); }
+
+    .category-card {
+      border-radius: 22px;
+      background: var(--gray);
+      padding: 30px 20px;
+      text-align: center;
+      height: 100%;
+      transition: .3s ease;
+      border: 1px solid transparent;
+    }
+    .category-card:hover {
+      background: var(--white);
+      border-color: rgba(212,160,23,.55);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.08);
+    }
+    .category-card i { font-size: 2.6rem; color: var(--yellow-dark); margin-bottom: 18px; }
+    .category-card h4 { font-size: 1rem; color: var(--black); font-weight: 800; margin: 0; }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 55px rgba(0,0,0,.08);
+      height: 100%;
+      transition: .35s ease;
+    }
+    .product-card:hover { transform: translateY(-9px); box-shadow: 0 28px 70px rgba(0,0,0,.14); }
+    .product-img {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .product-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.55), transparent);
+    }
+    .product-tag {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      z-index: 2;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: .8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .product-body { padding: 28px; }
+    .product-body h3 { font-weight: 900; color: var(--black); margin-bottom: 12px; }
+    .product-body p { color: #666; line-height: 1.7; margin-bottom: 0; }
+
+    .dark-panel {
+      background: radial-gradient(circle at top right, rgba(212,160,23,.25), transparent 35%), var(--black);
+      color: var(--white);
+      border-radius: 36px;
+      padding: 70px 50px;
+      overflow: hidden;
+      position: relative;
+    }
+    .dark-panel h2 {
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .dark-panel p { color: rgba(255,255,255,.72); font-size: 1.1rem; line-height: 1.8; }
+    .feature-mini { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 22px; }
+    .feature-mini i { color: var(--yellow); font-size: 1.7rem; }
+    .feature-mini h5 { font-weight: 900; margin-bottom: 4px; }
+    .feature-mini span { color: rgba(255,255,255,.68); font-size: .95rem; }
+
+    .contact-section { background: var(--gray); }
     .contact-card {
-      background: rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 15px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.08);
+      height: 100%;
+      border-top: 7px solid var(--yellow);
+    }
+    .contact-card h3 { font-weight: 900; color: var(--black); margin-bottom: 8px; }
+    .contact-card .role { color: var(--yellow-dark); font-weight: 800; margin-bottom: 22px; }
+    .contact-item { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; color: #555; font-weight: 600; }
+    .contact-item i { color: var(--yellow-dark); font-size: 1.2rem; }
+
+    footer { background: var(--black); color: rgba(255,255,255,.7); padding: 34px 0; }
+    footer strong { color: var(--white); }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,.22);
+      z-index: 999;
+      text-decoration: none;
+      transition: .3s ease;
+    }
+    .whatsapp-float:hover { color: white; transform: scale(1.08); }
+
+    .reveal { opacity: 0; transform: translateY(35px); transition: 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 991px) {
+      .navbar-collapse { background: rgba(17,17,17,.98); padding: 22px; border-radius: 18px; margin-top: 15px; }
+      section { padding: 75px 0; }
+      .dark-panel { padding: 48px 28px; }
+    }
+    @media (max-width: 575px) {
+      .hero h1 { letter-spacing: -1.5px; }
+      .banner-section h2 { letter-spacing: -1px; }
+      .product-img { height: 220px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ======= NAVBAR ======= -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">
-        <i class="bi bi-tools me-2"></i>Prettools
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <a class="navbar-brand" href="#inicio">PRET<span>TOOLS</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#estrategico">Estrategia</a></li>
-          <li class="nav-item"><a class="nav-link" href="#epp">EPP</a></li>
-          <li class="nav-item"><a class="nav-link" href="#detalle-epp">Cobertura</a></li>
-          <li class="nav-item"><a class="nav-link" href="#corporal">Protección Corporal</a></li>
-          <li class="nav-item"><a class="nav-link" href="#vialidad">Vialidad</a></li>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seguridad">Seguridad</a></li>
           <li class="nav-item"><a class="nav-link" href="#limpieza">Limpieza</a></li>
           <li class="nav-item"><a class="nav-link" href="#empaque">Empaque</a></li>
           <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0"><a class="btn-yellow" href="#contacto">Solicitar cotización</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
- <!-- ======= HERO / PORTADA (Página 1) ======= -->
-<section class="hero text-center" style="background-image: url('img/heroPrincipal.jpg'); background-size: cover; background-position: center; min-height: 100vh; position: relative;">
-  <!-- Overlay oscuro para mejorar contraste del texto -->
-  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5);"></div>
-  
-  <!-- Contenido centrado (por encima del overlay) -->
-  <div class="container position-relative" style="z-index: 2; padding: 80px 0; padding-top: 275px;">
-    <h1 class="display-3 fw-bold">PRETTOOLS SERVICIOS INTEGRALES</h1>
-    <p class="lead fs-4">Más que herramientas, soluciones confiables.</p>
-    <i class="bi bi-shield-check display-1 mt-3"></i>
-  </div>
-</section>
-
-  <!-- ======= SOCIO ESTRATÉGICO (Página 2) ======= -->
-  <section id="estrategico" class="py-5">
-    <div class="container">
-      <h2 class="section-title">Su Socio Estratégico para una Operación Integral</h2>
-      <p class="section-subtitle">Un proveedor único para los tres pilares fundamentales de su operación. Simplificamos su cadena de suministro para garantizar la seguridad, la eficiencia y la integridad de su producción.</p>
-      <div class="row g-4 mt-3">
-        <!-- GENTE -->
-        <div class="col-md-4">
-          <div class="card h-100 text-center p-4 card-hover">
-            <i class="bi bi-people-fill display-3 text-primary"></i>
-            <div class="card-body">
-              <h4 class="card-title">SU GENTE</h4>
-              <p class="card-text">Priorizamos la seguridad y el bienestar de su equipo.</p>
-            </div>
+  <header class="hero" id="inicio">
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-8 reveal">
+          <div class="eyebrow">Soluciones industriales integrales</div>
+          <h1>Más que <span>herramientas</span>, soluciones confiables.</h1>
+          <p>Suministro industrial enfocado en seguridad, limpieza, mantenimiento, empaque y logística para operaciones eficientes y protegidas.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn-yellow" href="#servicios">Ver soluciones</a>
+            <a class="btn-outline-yellow" href="#contacto">Contactar ahora</a>
           </div>
         </div>
-        <!-- ENTORNO -->
-        <div class="col-md-4">
-          <div class="card h-100 text-center p-4 card-hover">
-            <i class="bi bi-building display-3 text-primary"></i>
-            <div class="card-body">
-              <h4 class="card-title">SU ENTORNO</h4>
-              <p class="card-text">Mantenemos sus instalaciones limpias, seguras y productivas.</p>
-            </div>
-          </div>
-        </div>
-        <!-- PRODUCTO -->
-        <div class="col-md-4">
-          <div class="card h-100 text-center p-4 card-hover">
-            <i class="bi bi-box-seam display-3 text-primary"></i>
-            <div class="card-body">
-              <h4 class="card-title">SU PRODUCTO</h4>
-              <p class="card-text">Aseguramos la protección y el manejo de su producto final.</p>
-            </div>
+        <div class="col-lg-4 reveal mt-5 mt-lg-0">
+          <div class="hero-card">
+            <i class="bi bi-shield-check"></i>
+            <h4 class="mt-3 fw-bold">Enfoque industrial</h4>
+            <p class="mb-0">Productos seleccionados para proteger personas, cuidar entornos y asegurar la integridad del producto final.</p>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ======= EPP - CATEGORÍAS (Página 4) ======= -->
-  <section id="epp" class="py-5 bg-light-gray">
+  <section id="servicios">
     <div class="container">
-      <h2 class="section-title">Soluciones Completas en Equipo de Protección Personal (EPP)</h2>
-      <p class="section-subtitle">Ofrecemos una gama completa de equipos de protección para cubrir cada riesgo y cada rol dentro de su operación.</p>
-      <div class="row row-cols-2 row-cols-md-4 g-4 mt-3 text-center">
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-hand-index-thumb"></i></div>
-          <p class="fw-bold mt-2">Protección para Manos</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-eye"></i></div>
-          <p class="fw-bold mt-2">Protección Visual</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-headset"></i></div>
-          <p class="fw-bold mt-2">Protección para Oídos</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-person-workspace"></i></div>
-          <p class="fw-bold mt-2">Protección para la Cabeza</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-vinyl"></i></div>
-          <p class="fw-bold mt-2">Ropa de Protección</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-heart-pulse"></i></div>
-          <p class="fw-bold mt-2">Protección Ergonómica</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-parachute"></i></div>
-          <p class="fw-bold mt-2">Protección para Caídas</p>
-        </div>
-        <div class="col">
-          <div class="icon-circle"><i class="bi bi-sign-stop"></i></div>
-          <p class="fw-bold mt-2">Vialidad y Construcción</p>
-        </div>
+      <div class="text-center reveal">
+        <div class="section-kicker">Nuestro enfoque</div>
+        <h2 class="section-title">Tres pilares para su operación</h2>
+        <p class="section-subtitle">Una propuesta visual y clara para presentar las principales líneas de servicio de Prettools en formato web moderno.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ======= DETALLE DE PRODUCTOS EPP (Página 5) ======= -->
-  <section id="detalle-epp" class="py-5">
-    <div class="container">
-      <h2 class="section-title">Cobertura Esencial de la Cabeza a las Manos</h2>
-      <div class="row g-4 mt-3">
-        <!-- Protección para Manos -->
-        <div class="col-md-6">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-hand-index-thumb me-2 text-primary"></i>Protección para Manos</h5>
-              <p class="card-text">Guantes para cada aplicación: Anticorte Nivel 5, con Nitrilo, Nylon, Palma de Látex, Japonés, con Puntos PVC, y Carnaza.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Protección Visual -->
-        <div class="col-md-6">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-eye me-2 text-primary"></i>Protección Visual</h5>
-              <p class="card-text">Claridad y resistencia: Lente Mica Clara, Mica Oscura, Lente con Ceja Negra, Googles, y Careta para Esmeril.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Protección para la Cabeza -->
-        <div class="col-md-6">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-person-workspace me-2 text-primary"></i>Protección para la Cabeza</h5>
-              <p class="card-text">Seguridad certificada: Cascos con ajuste rápido y con ajuste de matraca para un confort y protección superiores.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Protección para Oídos -->
-        <div class="col-md-6">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-headset me-2 text-primary"></i>Protección para Oídos</h5>
-              <p class="card-text">Reducción de ruido en cualquier entorno: Tapones desechables y reutilizables, y Orejeras de alta atenuación.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======= PROTECCIÓN CORPORAL Y RIESGOS MAYORES (Página 6) ======= -->
-  <section id="corporal" class="py-5 bg-light-gray">
-    <div class="container">
-      <h2 class="section-title">Protección Corporal y Prevención de Riesgos Mayores</h2>
-      <div class="row g-4 mt-3">
-        <!-- Ropa de Protección -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-vinyl me-2 text-primary"></i>Ropa de Protección</h5>
-              <p class="text-muted">Visibilidad y durabilidad para el trabajo diario.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Chaleco malla reflejante</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Chaleco de alta visibilidad</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Chaleco brigadista</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Camisa y mangas de mezclilla</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Mandil de mezclilla</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Overoles desechables</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- Protección Ergonómica -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-heart-pulse me-2 text-primary"></i>Protección Ergonómica</h5>
-              <p class="text-muted">Soporte para reducir la fatiga y prevenir lesiones.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Faja elástica reforzada con ajuste de velcro</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Faja con ajuste de broche</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- Protección para Caídas -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-parachute me-2 text-primary"></i>Protección para Caídas</h5>
-              <p class="text-muted">Equipos críticos para trabajos en altura.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Arnés de cuerpo completo</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Línea de vida de banda</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Amortiguador de impacto con cable</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======= SEGURIDAD EN ZONAS DE TRABAJO (Página 7) ======= -->
-  <section id="vialidad" class="py-5">
-    <div class="container">
-      <h2 class="section-title">Seguridad en Zonas de Trabajo y Construcción</h2>
-      <p class="section-subtitle">Delimite, señalice y asegure sus áreas de trabajo para proteger tanto a su personal como al público.</p>
-      <div class="row g-4 mt-3 text-center">
-        <div class="col-6 col-md-3">
-          <i class="bi bi-circle display-1 text-secondary"></i>
-          <p class="fw-bold mt-2">Boya Metálica con Clavos</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <i class="bi bi-signpost-2 display-1 text-secondary"></i>
-          <p class="fw-bold mt-2">Poste Vial con Base y Reflejante</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <i class="bi bi-grid-3x3-gap display-1 text-secondary"></i>
-          <p class="fw-bold mt-2">Malla de Contención</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <i class="bi bi-border-style display-1 text-secondary"></i>
-          <p class="fw-bold mt-2">Cinta Delimitante de Precaución</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======= LIMPIEZA INDUSTRIAL (Páginas 8 y 9) ======= -->
-  <section id="limpieza" class="py-5 bg-light-gray">
-    <div class="container">
-      <h2 class="section-title">II. LIMPIEZA INDUSTRIAL</h2>
-      <p class="section-subtitle">Creando un Entorno de Trabajo Óptimo y Eficiente</p>
-      <h3 class="mt-4 mb-3">Soluciones Integrales para la Limpieza y Mantenimiento</h3>
       <div class="row g-4">
-        <!-- Químicos de Limpieza -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-droplet me-2 text-primary"></i>Químicos de Limpieza</h5>
-              <p class="text-muted">Fórmulas potentes para pisos, oficinas y sanitarios.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Fabuloso</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pinol</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Cloro</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Jabón para manos</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Desengrasante Industrial</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- Herramientas y Consumibles -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-brush me-2 text-primary"></i>Herramientas y Consumibles</h5>
-              <p class="text-muted">Equipos duraderos para una limpieza profunda.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Escobas</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Trapeadores</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Trapo Industrial</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Jergas</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- Solventes -->
-        <div class="col-md-4">
-          <div class="card h-100 card-hover">
-            <div class="card-body">
-              <h5 class="card-title"><i class="bi bi-flask me-2 text-primary"></i>Solventes</h5>
-              <p class="text-muted">Solventes de grado industrial para aplicaciones especializadas.</p>
-              <ul class="list-unstyled">
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Thiner</li>
-                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Alcohol Isopropílico</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-people-fill"></i></div><h3>Su gente</h3><p>Soluciones de seguridad industrial para proteger al personal en ambientes de manufactura, almacén y operación.</p></div></div>
+        <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-building-check"></i></div><h3>Su entorno</h3><p>Productos de limpieza, mantenimiento y control para conservar áreas de trabajo funcionales, limpias y seguras.</p></div></div>
+        <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-box-seam-fill"></i></div><h3>Su producto</h3><p>Materiales de empaque y embalaje para proteger, asegurar y transportar productos terminados.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ======= EMPAQUE Y EMBALAJE (Páginas 10 y 11) ======= -->
-  <section id="empaque" class="py-5">
+  <section class="banner-section seguridad-banner" id="seguridad">
+    <div class="container reveal">
+      <div class="banner-number">I. Seguridad industrial</div>
+      <h2>Protegiendo su activo más valioso: su gente</h2>
+      <p>Equipos y suministros de protección personal diseñados para distintas áreas de riesgo dentro del entorno industrial.</p>
+    </div>
+  </section>
+
+  <section>
     <div class="container">
-      <h2 class="section-title">III. EMPAQUE Y EMBALAJE</h2>
-      <p class="section-subtitle">Asegurando la Integridad de su Producto Final</p>
-      <h3 class="mt-4 mb-3">Materiales Esenciales para Empaque, Embalaje y Logística</h3>
-      <p class="text-muted">Proteja sus productos desde la línea de producción hasta su destino final con nuestros materiales de alta resistencia.</p>
-      <div class="row g-4 mt-3">
-        <div class="col-md-3">
-          <div class="card h-100 text-center card-hover p-3">
-            <i class="bi bi-bag-fill product-icon"></i>
-            <div class="card-body">
-              <h5 class="card-title">Bolsas de Plástico</h5>
-              <p class="card-text">Para contención y protección primaria de productos.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card h-100 text-center card-hover p-3">
-            <i class="bi bi-film product-icon"></i>
-            <div class="card-body">
-              <h5 class="card-title">Emplaye (Stretch Film)</h5>
-              <p class="card-text">Asegura y estabiliza cargas en tarimas para un transporte seguro.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card h-100 text-center card-hover p-3">
-            <i class="bi bi-box product-icon"></i>
-            <div class="card-body">
-              <h5 class="card-title">Fleje</h5>
-              <p class="card-text">Para el aseguramiento de cargas pesadas y de alta densidad.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card h-100 text-center card-hover p-3">
-            <i class="bi bi-lock-fill product-icon"></i>
-            <div class="card-body">
-              <h5 class="card-title">Candados Seriados</h5>
-              <p class="card-text">Garantizan la seguridad y trazabilidad de sus envíos.</p>
-            </div>
-          </div>
-        </div>
+      <div class="text-center reveal"><div class="section-kicker">Categorías EPP</div><h2 class="section-title">Protección para cada área de riesgo</h2><div class="yellow-line"></div></div>
+      <div class="row g-4 mt-4">
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-hand-index-thumb"></i><h4>Protección para manos</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-eyeglasses"></i><h4>Protección visual</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-ear"></i><h4>Protección auditiva</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-cone-striped"></i><h4>Protección para cabeza</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-person-badge"></i><h4>Ropa de protección</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-universal-access"></i><h4>Protección ergonómica</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-link-45deg"></i><h4>Protección contra caídas</h4></div></div>
+        <div class="col-6 col-md-3 reveal"><div class="category-card"><i class="bi bi-signpost-split"></i><h4>Construcción y vialidad</h4></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ======= CIERRE: MÁS QUE HERRAMIENTAS (Página 12) ======= -->
-  <section class="py-5 bg-light-gray">
-    <div class="container text-center">
-      <h2 class="display-5 fw-bold">Más que Herramientas, Soluciones Confiables.</h2>
-      <p class="lead mt-3">En Prettools, integramos la protección de su gente, la eficiencia de su entorno y la seguridad de su producto en una sola solución confiable. Somos el socio estratégico que le permite enfocarse en lo que mejor sabe hacer, sabiendo que los detalles operativos están en manos expertas.</p>
-      <div class="row g-4 mt-5">
-        <div class="col-md-4">
-          <div class="card h-100 card-hover p-3">
-            <i class="bi bi-shield-check display-4 text-primary"></i>
-            <h4 class="mt-3">Seguridad Integral</h4>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card h-100 card-hover p-3">
-            <i class="bi bi-droplet display-4 text-primary"></i>
-            <h4 class="mt-3">Limpieza y Mantenimiento</h4>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card h-100 card-hover p-3">
-            <i class="bi bi-box-seam display-4 text-primary"></i>
-            <h4 class="mt-3">Empaque y Logística</h4>
-          </div>
-        </div>
-      </div>
-      <p class="fw-bold mt-4" style="font-size: 1.5rem;">SERVICIOS INTEGRALES</p>
-    </div>
-  </section>
-
-  <!-- ======= CONTACTO (Página 13) ======= -->
-  <section id="contacto" class="py-5 bg-dark text-white">
+  <section class="bg-light">
     <div class="container">
-      <h2 class="section-title text-white">Contáctenos</h2>
-      <p class="lead">Estamos listos para diseñar una solución a su medida.</p>
-      <div class="row mt-4 g-4">
-        <div class="col-md-6">
-          <div class="contact-card">
-            <h4><i class="bi bi-person-circle me-2"></i>Eduardo Prettel</h4>
-            <p><i class="bi bi-whatsapp me-2"></i>Cel: 844 881 06 41</p>
-            <p><i class="bi bi-envelope me-2"></i>josue_baq@hotmail.com</p>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="contact-card">
-            <h4><i class="bi bi-person-circle me-2"></i>Mauricio Ruiz</h4>
-            <p><i class="bi bi-whatsapp me-2"></i>Cel: 844 444 4475</p>
-            <p><i class="bi bi-envelope me-2"></i>mauricioriuzharman@gmail.com</p>
-          </div>
-        </div>
+      <div class="text-center reveal"><div class="section-kicker">Productos destacados</div><h2 class="section-title">Equipamiento industrial esencial</h2><p class="section-subtitle">Sección preparada para mostrar productos por familia, con imagen, etiqueta y descripción comercial.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 reveal"><div class="product-card"><div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?q=80&w=1200&auto=format&fit=crop');"><div class="product-tag">Manos</div></div><div class="product-body"><h3>Guantes industriales</h3><p>Opciones para manejo, corte, abrasión, químicos y aplicaciones generales dentro de planta.</p></div></div></div>
+        <div class="col-md-6 reveal"><div class="product-card"><div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1584452964155-01c603d9cbf5?q=80&w=1200&auto=format&fit=crop');"><div class="product-tag">Visual</div></div><div class="product-body"><h3>Lentes y protección facial</h3><p>Protección visual para operación diaria, mantenimiento, inspección y procesos industriales.</p></div></div></div>
+        <div class="col-md-6 reveal"><div class="product-card"><div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=1200&auto=format&fit=crop');"><div class="product-tag">Cabeza</div></div><div class="product-body"><h3>Cascos y accesorios</h3><p>Soluciones para protección de cabeza en áreas de construcción, mantenimiento y operación industrial.</p></div></div></div>
+        <div class="col-md-6 reveal"><div class="product-card"><div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=1200&auto=format&fit=crop');"><div class="product-tag">Auditiva</div></div><div class="product-body"><h3>Protección auditiva</h3><p>Tapones, orejeras y accesorios para reducción de exposición auditiva en áreas de alto ruido.</p></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ======= FOOTER ======= -->
-  <footer class="text-center">
-    <div class="container">
-      <p class="mb-0">© 2026 Prettools - Servicios Integrales. Más que herramientas, soluciones confiables.</p>
-    </div>
-  </footer>
+  <section class="banner-section limpieza-banner" id="limpieza"><div class="container reveal"><div class="banner-number">II. Limpieza industrial</div><h2>Creando un entorno de trabajo óptimo y eficiente</h2><p>Productos para limpieza, mantenimiento, control de residuos y cuidado del entorno operativo.</p></div></section>
 
-  <!-- Bootstrap JS (opcional para funcionalidades como el menú colapsable) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <section><div class="container"><div class="row g-4 align-items-stretch">
+    <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-droplet-half"></i></div><h3>Químicos</h3><p>Detergentes, desengrasantes, limpiadores y soluciones para áreas industriales.</p></div></div>
+    <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-tools"></i></div><h3>Herramientas</h3><p>Accesorios de limpieza, cepillos, jaladores, mopas, contenedores y equipo de apoyo.</p></div></div>
+    <div class="col-md-4 reveal"><div class="pillar-card"><div class="pillar-icon"><i class="bi bi-capsule"></i></div><h3>Solventes</h3><p>Productos especializados para mantenimiento, remoción y limpieza técnica.</p></div></div>
+  </div></div></section>
+
+  <section class="banner-section empaque-banner" id="empaque"><div class="container reveal"><div class="banner-number">III. Empaque y embalaje</div><h2>Asegurando la integridad de su producto final</h2><p>Materiales para protección, cierre, contención, identificación y envío de producto terminado.</p></div></section>
+
+  <section>
+    <div class="container">
+      <div class="text-center reveal"><div class="section-kicker">Línea de empaque</div><h2 class="section-title">Soluciones para proteger y transportar</h2><p class="section-subtitle">Esta sección funciona muy bien como lista visual de categorías o como catálogo rápido.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal"><div class="category-card"><i class="bi bi-bag-check"></i><h4>Bolsas</h4></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="category-card"><i class="bi bi-layers"></i><h4>Emplaye</h4></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="category-card"><i class="bi bi-bounding-box"></i><h4>Fleje</h4></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="category-card"><i class="bi bi-lock-fill"></i><h4>Candados seriados</h4></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="container"><div class="dark-panel reveal"><div class="row align-items-center g-5"><div class="col-lg-7"><div class="section-kicker">Resumen corporativo</div><h2>Más que herramientas, soluciones confiables.</h2><p class="mt-4">Una página web tipo landing page permite presentar las líneas de negocio de forma clara, visual y profesional, manteniendo la identidad industrial del material original.</p></div><div class="col-lg-5"><div class="feature-mini"><i class="bi bi-shield-fill-check"></i><div><h5>Seguridad integral</h5><span>Protección industrial y EPP.</span></div></div><div class="feature-mini"><i class="bi bi-stars"></i><div><h5>Limpieza y mantenimiento</h5><span>Productos para entorno operativo.</span></div></div><div class="feature-mini"><i class="bi bi-truck"></i><div><h5>Empaque y logística</h5><span>Materiales para producto final.</span></div></div><a class="btn-yellow mt-3" href="#contacto">Solicitar cotización</a></div></div></div></div></section>
+
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="text-center reveal"><div class="section-kicker">Contacto</div><h2 class="section-title">Hablemos de su operación</h2><p class="section-subtitle">Cambia estos datos por contactos reales, correos, números o enlaces de WhatsApp.</p></div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-5 reveal"><div class="contact-card"><h3>Eduardo Prettel</h3><div class="role">Asesor comercial</div><div class="contact-item"><i class="bi bi-telephone-fill"></i><span>+52 000 000 0000</span></div><div class="contact-item"><i class="bi bi-envelope-fill"></i><span>correo@prettools.com</span></div><a class="btn-yellow mt-3" href="#">Contactar</a></div></div>
+        <div class="col-md-6 col-lg-5 reveal"><div class="contact-card"><h3>Mauricio Ruiz</h3><div class="role">Atención a clientes</div><div class="contact-item"><i class="bi bi-telephone-fill"></i><span>+52 000 000 0000</span></div><div class="contact-item"><i class="bi bi-envelope-fill"></i><span>ventas@prettools.com</span></div><a class="btn-yellow mt-3" href="#">Contactar</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container"><div class="row align-items-center gy-3"><div class="col-md-6"><strong>PRETTOOLS</strong> | Soluciones Industriales Integrales</div><div class="col-md-6 text-md-end">Seguridad · Limpieza · Empaque</div></div></div></footer>
+
+  <a class="whatsapp-float" href="#contacto" aria-label="Ir a contacto"><i class="bi bi-whatsapp"></i></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const revealElements = document.querySelectorAll(".reveal");
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach((element) => {
+        const elementTop = element.getBoundingClientRect().top;
+        const revealPoint = 120;
+        if (elementTop < windowHeight - revealPoint) element.classList.add("active");
+      });
+    }
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+  </script>
 </body>
 </html>
